@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Input Mezők — Tananyag</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a23;
+    --surface2: #1e2433;
+    --border: #2a3147;
+    --accent: #4fffb0;
+    --accent2: #ff6b6b;
+    --accent3: #ffd166;
+    --text: #e8eaf0;
+    --muted: #7a849a;
+    --code-bg: #111520;
+    --radius: 10px;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Layout */
+  .shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+  }
+  .logo span { color: var(--muted); }
+
+  .nav-section {
+    padding: 8px 24px 4px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .nav-item {
+    display: block;
+    padding: 8px 24px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface2); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(79,255,176,0.05); }
+  .nav-item .num {
+    display: inline-block;
+    width: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+
+  /* Main content */
+  .main {
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #141a2e 50%, #0d0f14 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 64px 60px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '</>';
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 120px;
+    color: rgba(79,255,176,0.04);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(79,255,176,0.1);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 560px;
+  }
+
+  /* Page sections */
+  .page { display: none; padding: 52px 60px; }
+  .page.active { display: block; }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  h2 .accent { color: var(--accent); }
+
+  .subtitle {
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-size: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 32px 0 12px;
+    color: var(--text);
+  }
+
+  h3 .icon {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: rgba(79,255,176,0.1);
+    border-radius: 6px;
+    text-align: center;
+    line-height: 28px;
+    font-size: 14px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  p { margin-bottom: 14px; color: var(--text); }
+
+  /* Code blocks */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 20px 0;
+    overflow: hidden;
+  }
+
+  .code-header {
+    background: var(--surface2);
+    padding: 10px 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+
+  pre {
+    padding: 20px 20px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #c9d1e0;
+  }
+
+  .kw { color: #c792ea; }
+  .tag-c { color: #89ddff; }
+  .attr { color: #ffcb6b; }
+  .val { color: var(--accent); }
+  .cm { color: #546e7a; font-style: italic; }
+  .str { color: #c3e88d; }
+
+  /* Demo areas */
+  .demo-area {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 20px 0;
+  }
+
+  .demo-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  /* Styled inputs for demo */
+  .demo-area input,
+  .demo-area select,
+  .demo-area textarea {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .demo-area input:focus,
+  .demo-area select:focus,
+  .demo-area textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,255,176,0.1);
+  }
+
+  .demo-area label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: var(--font-mono);
+  }
+
+  .demo-area .field { margin-bottom: 16px; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(42,49,71,0.5);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  td code {
+    background: var(--code-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  /* Info boxes */
+  .info-box {
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .info-box.tip {
+    background: rgba(79,255,176,0.06);
+    border: 1px solid rgba(79,255,176,0.2);
+  }
+
+  .info-box.warn {
+    background: rgba(255,209,102,0.06);
+    border: 1px solid rgba(255,209,102,0.2);
+  }
+
+  .info-box .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+  .info-box p { margin: 0; font-size: 14px; }
+
+  /* Practice section */
+  .practice-header {
+    background: linear-gradient(135deg, #161a23, #1a2035);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .practice-header::after {
+    content: '✏️';
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.4;
+  }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .step-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(79,255,176,0.1);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-title { font-weight: 600; font-size: 16px; }
+  .step-meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .step-body { padding: 24px; }
+
+  /* Live practice iframe */
+  .live-editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .editor-pane {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pane-header {
+    background: var(--surface2);
+    padding: 10px 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  textarea.code-editor {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #c9d1e0;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.7;
+    padding: 16px;
+    resize: none;
+    outline: none;
+    width: 100%;
+    min-height: 280px;
+  }
+
+  .run-btn {
+    background: var(--accent);
+    color: #0d0f14;
+    border: none;
+    padding: 8px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.15s;
+  }
+
+  .run-btn:hover { opacity: 0.85; }
+
+  .preview-frame {
+    width: 100%;
+    min-height: 280px;
+    background: #fff;
+    border: none;
+  }
+
+  /* Tematika timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding-left: 24px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79,255,176,0.15);
+  }
+
+  .timeline-item .time-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .timeline-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .timeline-item ul { color: var(--muted); font-size: 14px; padding-left: 18px; }
+  .timeline-item li { margin-bottom: 4px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge-green { background: rgba(79,255,176,0.1); color: var(--accent); }
+  .badge-red { background: rgba(255,107,107,0.1); color: var(--accent2); }
+  .badge-yellow { background: rgba(255,209,102,0.1); color: var(--accent3); }
+
+  /* Output display */
+  #js-output {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-top: 12px;
+    min-height: 48px;
+    white-space: pre-wrap;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .hero { padding: 40px 24px 32px; }
+    .hero h1 { font-size: 28px; }
+    .page { padding: 36px 24px; }
+    .live-editor { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="logo">
+      &lt;input /&gt;<br>
+      <span>HTML tananyag</span>
+    </div>
+    <div class="nav-section">Tematika</div>
+    <a class="nav-item active" onclick="showPage('tema', this)">
+      <span class="num">00</span> Óravázlat
+    </a>
+    <div class="nav-section" style="margin-top:12px">Elmélet</div>
+    <a class="nav-item" onclick="showPage('alapok', this)">
+      <span class="num">01</span> Mi az input?
+    </a>
+    <a class="nav-item" onclick="showPage('tipusok', this)">
+      <span class="num">02</span> Input típusok
+    </a>
+    <a class="nav-item" onclick="showPage('attributumok', this)">
+      <span class="num">03</span> Attribútumok
+    </a>
+    <a class="nav-item" onclick="showPage('js', this)">
+      <span class="num">04</span> JS + input
+    </a>
+    <a class="nav-item" onclick="showPage('validacio', this)">
+      <span class="num">05</span> Validáció
+    </a>
+    <div class="nav-section" style="margin-top:12px">Gyakorlat</div>
+    <a class="nav-item" onclick="showPage('gyakorlat', this)">
+      <span class="num">🛠</span> Projekt
+    </a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="hero">
+      <div class="tag">HTML + JavaScript</div>
+      <h1>Input <em>mezők</em><br>a nullától</h1>
+      <p>Interaktív tananyag és közös projekt — ismerd meg az összes fontosabb input típust, attribútumot és a JavaScript kapcsolatát.</p>
+    </div>
+
+    <!-- 00 TEMATIKA -->
+    <div class="page active" id="page-tema">
+      <h2>Óra <span class="accent">tematikája</span></h2>
+      <p class="subtitle">~90 perces, frontális + páros munkával kombinált óra</p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="time-tag">0–10 perc</div>
+          <h4>🔥 Ráhangolás</h4>
+          <ul>
+            <li>Hol találkoztunk már input mezőkkel? (bejelentkezés, keresés, rendelés)</li>
+            <li>Mit csinál egy input HTML szinten? Mire való?</li>
+            <li>Böngésző DevTools: nézzük meg egy éles oldal input elemeit</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-tag">10–25 perc</div>
+          <h4>01 — Az input elem alapjai <span class="badge badge-green">ELMÉLET</span></h4>
+          <ul>
+            <li>Szintaxis: <code>&lt;input type="..." /&gt;</code></li>
+            <li>Block vs. inline-block viselkedés</li>
+            <li>A <code>label</code> elem és kapcsolódása (<code>for</code> + <code>id</code>)</li>
+            <li>Élő demo: első input megírása közösen</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-tag">25–40 perc</div>
+          <h4>02 + 03 — Típusok és attribútumok <span class="badge badge-green">ELMÉLET</span></h4>
+          <ul>
+            <li>Legfontosabb type értékek: text, password, email, number, checkbox, radio, date, file, range</li>
+            <li>Attribútumok: placeholder, value, name, required, disabled, readonly, min/max, maxlength</li>
+            <li>select + option, textarea</li>
+            <li>Böngésző beépített validáció bemutatása</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-tag">40–60 perc</div>
+          <h4>04 — JavaScript kapcsolódás <span class="badge badge-yellow">ELMÉLET + KÓD</span></h4>
+          <ul>
+            <li><code>getElementById</code> és <code>.value</code> olvasása</li>
+            <li>Events: <code>oninput</code>, <code>onchange</code>, <code>onclick</code></li>
+            <li>Élő értékek megjelenítése DOM-ba</li>
+            <li>Checkbox <code>.checked</code>, radio értékek kezelése</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="time-tag">60–90 perc</div>
+          <h4>🛠 Közös projekt <span class="badge badge-red">GYAKORLAT</span></h4>
+          <ul>
+            <li>Regisztrációs űrlap elkészítése lépésről lépésre</li>
+            <li>Valós idejű jelszóerősség-jelző JavaScripttel</li>
+            <li>Eredmény összefoglaló megjelenítése gombnyomásra</li>
+            <li>Extra: saját kiegészítés / szabad fejlesztés</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="info-box tip">
+        <div class="icon">💡</div>
+        <p>Minden elméleti résznél van egy futtatható kódszerkesztő a <strong>Gyakorlat</strong> oldalon — a diákok ott módosíthatják a kódot és azonnal látják az eredményt.</p>
+      </div>
+    </div>
+
+    <!-- 01 ALAPOK -->
+    <div class="page" id="page-alapok">
+      <h2>01 — Mi az <span class="accent">input</span>?</h2>
+      <p class="subtitle">Az input elem az egyik legfontosabb HTML elem — a felhasználói adatbevitel alapköve.</p>
+
+      <h3><span class="icon">📝</span> Szintaxis</h3>
+      <p>Az <code>&lt;input&gt;</code> egy <strong>önzáró</strong> elem (nincs záró tag). A <code>type</code> attribútum határozza meg a viselkedését.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div>
+          <span>input_alap.html</span>
+        </div>
+        <pre><span class="cm">&lt;!-- Legegyszerűbb input --&gt;</span>
+<span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="tag-c">/&gt;</span>
+
+<span class="cm">&lt;!-- Label + input helyes kapcsolása --&gt;</span>
+<span class="tag-c">&lt;label</span> <span class="attr">for</span>=<span class="val">"nev"</span><span class="tag-c">&gt;</span>Neved:<span class="tag-c">&lt;/label&gt;</span>
+<span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"nev"</span> <span class="attr">name</span>=<span class="val">"nev"</span> <span class="tag-c">/&gt;</span></pre>
+      </div>
+
+      <h3><span class="icon">🔗</span> A <code>label</code> miért fontos?</h3>
+      <p>Ha a <code>label</code> <code>for</code> attribútuma megegyezik az input <code>id</code>-jával, akkor a labelre kattintva automatikusan fókuszba kerül az input. Ez <strong>akadálymentesség</strong> és <strong>UX</strong> szempontból is kulcsfontosságú.</p>
+
+      <div class="demo-area">
+        <div class="demo-label">// Élő demo — kattints a szövegre is!</div>
+        <div class="field">
+          <label for="demo-nev">Teljes neved (kattints erre a szövegre)</label>
+          <input type="text" id="demo-nev" placeholder="pl. Kiss János">
+        </div>
+      </div>
+
+      <div class="info-box warn">
+        <div class="icon">⚠️</div>
+        <p>Az <code>id</code>-nak <strong>egyedinek kell lennie</strong> az oldalon! Ha két elemnek ugyanaz az id-ja, a böngésző csak az elsőt fogja megtalálni JavaScriptből.</p>
+      </div>
+    </div>
+
+    <!-- 02 TÍPUSOK -->
+    <div class="page" id="page-tipusok">
+      <h2>02 — Input <span class="accent">típusok</span></h2>
+      <p class="subtitle">A <code>type</code> attribútum határozza meg, hogyan viselkedik az input — mást mutat a böngésző, mást enged beírni.</p>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>type</th><th>Mire való</th><th>Különlegesség</th></tr>
+          <tr><td><code>text</code></td><td>Szabad szöveges bevitel</td><td>Alapértelmezett, ha nincs type</td></tr>
+          <tr><td><code>password</code></td><td>Jelszó bevitel</td><td>A karaktereket takarja</td></tr>
+          <tr><td><code>email</code></td><td>E-mail cím</td><td>Mobilon @ billentyűzet, validál</td></tr>
+          <tr><td><code>number</code></td><td>Szám</td><td>Fel/le nyilak, min/max beállítható</td></tr>
+          <tr><td><code>checkbox</code></td><td>Jelölőnégyzet</td><td>Boolean — be/ki</td></tr>
+          <tr><td><code>radio</code></td><td>Rádiógomb</td><td>Csoportból csak egy választható</td></tr>
+          <tr><td><code>date</code></td><td>Dátum</td><td>Natív dátumválasztó</td></tr>
+          <tr><td><code>range</code></td><td>Csúszka</td><td>Vizuális szám-bevitel</td></tr>
+          <tr><td><code>file</code></td><td>Fájl feltöltés</td><td>accept="" szűri a típusokat</td></tr>
+          <tr><td><code>color</code></td><td>Szín</td><td>Natív color picker</td></tr>
+          <tr><td><code>hidden</code></td><td>Rejtett adat</td><td>Nem látszik, de elküldi az ûrlap</td></tr>
+        </table>
+      </div>
+
+      <h3><span class="icon">👁</span> Élő összehasonlítás</h3>
+
+      <div class="demo-area">
+        <div class="demo-label">// Próbáld ki az összes típust</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="field"><label>text</label><input type="text" placeholder="Szabad szöveg"></div>
+          <div class="field"><label>password</label><input type="password" placeholder="Jelszó"></div>
+          <div class="field"><label>email</label><input type="email" placeholder="valaki@email.com"></div>
+          <div class="field"><label>number</label><input type="number" min="0" max="100" value="42"></div>
+          <div class="field"><label>date</label><input type="date"></div>
+          <div class="field"><label>color</label><input type="color" value="#4fffb0" style="height:42px;width:100%;padding:4px"></div>
+          <div class="field"><label>range (0–100)</label><input type="range" min="0" max="100" value="50"></div>
+          <div class="field"><label>file</label><input type="file" accept=".jpg,.png"></div>
+        </div>
+        <div class="field" style="margin-top:8px">
+          <label>checkbox</label>
+          <div style="display:flex;gap:20px;align-items:center;margin-top:8px">
+            <label style="display:flex;align-items:center;gap:8px;color:var(--text)"><input type="checkbox" style="width:auto"> Elfogadom a feltételeket</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>radio</label>
+          <div style="display:flex;gap:20px;margin-top:8px">
+            <label style="display:flex;align-items:center;gap:8px;color:var(--text)"><input type="radio" name="demo-r" style="width:auto"> Reggeli</label>
+            <label style="display:flex;align-items:center;gap:8px;color:var(--text)"><input type="radio" name="demo-r" style="width:auto"> Délutáni</label>
+            <label style="display:flex;align-items:center;gap:8px;color:var(--text)"><input type="radio" name="demo-r" style="width:auto"> Esti</label>
+          </div>
+        </div>
+      </div>
+
+      <h3><span class="icon">📋</span> Select és Textarea</h3>
+      <p>Ezek technikailag nem <code>&lt;input&gt;</code> elemek, de szintén adatbevitelre valók — és JavaScript oldalról ugyanúgy kezelhetők.</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>select_textarea.html</span></div>
+        <pre><span class="cm">&lt;!-- Egyszerű legördülő lista --&gt;</span>
+<span class="tag-c">&lt;label</span> <span class="attr">for</span>=<span class="val">"varos"</span><span class="tag-c">&gt;</span>Város:<span class="tag-c">&lt;/label&gt;</span>
+<span class="tag-c">&lt;select</span> <span class="attr">id</span>=<span class="val">"varos"</span> <span class="attr">name</span>=<span class="val">"varos"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">""</span><span class="tag-c">&gt;</span>-- Válassz --<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"bp"</span><span class="tag-c">&gt;</span>Budapest<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"de"</span> <span class="attr">selected</span><span class="tag-c">&gt;</span>Debrecen<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"pe"</span> <span class="attr">disabled</span><span class="tag-c">&gt;</span>Pécs (nem elérhető)<span class="tag-c">&lt;/option&gt;</span>
+<span class="tag-c">&lt;/select&gt;</span>
+
+<span class="cm">&lt;!-- Csoportosított opciók (optgroup) --&gt;</span>
+<span class="tag-c">&lt;select</span> <span class="attr">name</span>=<span class="val">"auto"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;optgroup</span> <span class="attr">label</span>=<span class="val">"Német"</span><span class="tag-c">&gt;</span>
+    <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"bmw"</span><span class="tag-c">&gt;</span>BMW<span class="tag-c">&lt;/option&gt;</span>
+    <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"vw"</span><span class="tag-c">&gt;</span>Volkswagen<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;/optgroup&gt;</span>
+  <span class="tag-c">&lt;optgroup</span> <span class="attr">label</span>=<span class="val">"Japán"</span><span class="tag-c">&gt;</span>
+    <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"toyota"</span><span class="tag-c">&gt;</span>Toyota<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;/optgroup&gt;</span>
+<span class="tag-c">&lt;/select&gt;</span>
+
+<span class="cm">&lt;!-- Többszörös kiválasztás (multiple) --&gt;</span>
+<span class="tag-c">&lt;select</span> <span class="attr">name</span>=<span class="val">"hobbik"</span> <span class="attr">multiple</span> <span class="attr">size</span>=<span class="val">"4"</span><span class="tag-c">&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"sport"</span><span class="tag-c">&gt;</span>Sport<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"zene"</span><span class="tag-c">&gt;</span>Zene<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"olvas"</span><span class="tag-c">&gt;</span>Olvasás<span class="tag-c">&lt;/option&gt;</span>
+  <span class="tag-c">&lt;option</span> <span class="attr">value</span>=<span class="val">"kod"</span><span class="tag-c">&gt;</span>Kódolás<span class="tag-c">&lt;/option&gt;</span>
+<span class="tag-c">&lt;/select&gt;</span>
+
+<span class="cm">&lt;!-- Textarea --&gt;</span>
+<span class="tag-c">&lt;textarea</span> <span class="attr">rows</span>=<span class="val">"4"</span> <span class="attr">placeholder</span>=<span class="val">"Megjegyzés..."</span><span class="tag-c">&gt;&lt;/textarea&gt;</span></pre>
+      </div>
+
+      <div class="info-box tip">
+        <div class="icon">💡</div>
+        <p><strong>selected</strong> attribútum jelöli az alapértelmezetten kiválasztott opciót. <strong>disabled</strong> letiltja az adott opciót. <strong>multiple</strong> esetén Ctrl/Cmd+kattintással lehet több elemet kijelölni.</p>
+      </div>
+
+      <h3><span class="icon">🎮</span> Élő select demo</h3>
+      <div class="demo-area">
+        <div class="demo-label">// Próbáld ki a különböző select variációkat</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="field">
+            <label>Egyszerű select (alapértelmezett: Debrecen)</label>
+            <select onchange="selectDemo('varos-out', this)" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px">
+              <option value="">-- Válassz városit --</option>
+              <option value="bp">Budapest</option>
+              <option value="de" selected>Debrecen</option>
+              <option value="gyor">Győr</option>
+              <option value="pecs" disabled>Pécs (nem elérhető)</option>
+            </select>
+            <div id="varos-out" style="margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--accent)">Kiválasztott: de</div>
+          </div>
+          <div class="field">
+            <label>Csoportosított select (optgroup)</label>
+            <select onchange="selectDemo('auto-out', this)" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px">
+              <option value="">-- Válassz autót --</option>
+              <optgroup label="🇩🇪 Német">
+                <option value="bmw">BMW</option>
+                <option value="vw">Volkswagen</option>
+                <option value="mercedes">Mercedes</option>
+              </optgroup>
+              <optgroup label="🇯🇵 Japán">
+                <option value="toyota">Toyota</option>
+                <option value="honda">Honda</option>
+              </optgroup>
+            </select>
+            <div id="auto-out" style="margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--accent)">— még nem választottál —</div>
+          </div>
+          <div class="field">
+            <label>Multiple select (Ctrl+klik = több kijelölés)</label>
+            <select multiple size="5" id="multi-sel" onchange="multiDemo()" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px">
+              <option value="sport">🏃 Sport</option>
+              <option value="zene">🎵 Zene</option>
+              <option value="olvas">📚 Olvasás</option>
+              <option value="kod">💻 Kódolás</option>
+              <option value="fozes">🍳 Főzés</option>
+            </select>
+            <div id="multi-out" style="margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--accent)">— jelölj ki egyet vagy többet —</div>
+          </div>
+          <div class="field">
+            <label>Textarea (rows + placeholder)</label>
+            <textarea rows="5" placeholder="Írj ide üzenetet..." oninput="textareaDemo(this.value)" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px;resize:vertical"></textarea>
+            <div id="textarea-out" style="margin-top:8px;font-family:var(--font-mono);font-size:12px;color:var(--accent)">0 karakter</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 ATTRIBÚTUMOK -->
+    <div class="page" id="page-attributumok">
+      <h2>03 — <span class="accent">Attribútumok</span></h2>
+      <p class="subtitle">Az attribútumok finomhangolják az input elem viselkedését, kinézetét és validációját.</p>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+          <tr><td><code>placeholder</code></td><td>string</td><td>Szürke segítő szöveg, eltűnik gépeléskor</td></tr>
+          <tr><td><code>value</code></td><td>bármi</td><td>Alapértelmezett / aktuális érték</td></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Az adat neve, amit az ûrlap elküld</td></tr>
+          <tr><td><code>id</code></td><td>string</td><td>Egyedi azonosító, JS is használja</td></tr>
+          <tr><td><code>required</code></td><td>logikai</td><td>Kötelező kitölteni az ûrlap küldéséhez</td></tr>
+          <tr><td><code>disabled</code></td><td>logikai</td><td>Letiltja, nem szerkeszthető, nem küldi el</td></tr>
+          <tr><td><code>readonly</code></td><td>logikai</td><td>Csak olvasható, de elküldi az értéket</td></tr>
+          <tr><td><code>maxlength</code></td><td>szám</td><td>Maximum karakterszám</td></tr>
+          <tr><td><code>min</code> / <code>max</code></td><td>szám/dátum</td><td>Szám és dátum határok</td></tr>
+          <tr><td><code>step</code></td><td>szám</td><td>Lépésköz number/range-nél</td></tr>
+          <tr><td><code>autocomplete</code></td><td>on/off</td><td>Böngésző auto-kitöltés</td></tr>
+          <tr><td><code>autofocus</code></td><td>logikai</td><td>Oldal betöltéskor automatikusan fókuszált</td></tr>
+          <tr><td><code>pattern</code></td><td>regex</td><td>Reguláris kifejezéssel validál</td></tr>
+        </table>
+      </div>
+
+      <h3><span class="icon">🔧</span> Példakód</h3>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>attributumok.html</span></div>
+        <pre><span class="cm">&lt;!-- Kötelező email mező --&gt;</span>
+<span class="tag-c">&lt;input</span>
+  <span class="attr">type</span>=<span class="val">"email"</span>
+  <span class="attr">id</span>=<span class="val">"email"</span>
+  <span class="attr">name</span>=<span class="val">"email"</span>
+  <span class="attr">placeholder</span>=<span class="val">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6315020f02080a2313060f07024d0b16">[email&#160;protected]</a>"</span>
+  <span class="attr">required</span>
+  <span class="attr">autocomplete</span>=<span class="val">"email"</span>
+<span class="tag-c">/&gt;</span>
+
+<span class="cm">&lt;!-- Életkor: 1–120 közötti szám --&gt;</span>
+<span class="tag-c">&lt;input</span>
+  <span class="attr">type</span>=<span class="val">"number"</span>
+  <span class="attr">min</span>=<span class="val">"1"</span>
+  <span class="attr">max</span>=<span class="val">"120"</span>
+  <span class="attr">step</span>=<span class="val">"1"</span>
+  <span class="attr">value</span>=<span class="val">"18"</span>
+<span class="tag-c">/&gt;</span>
+
+<span class="cm">&lt;!-- Letiltott mező --&gt;</span>
+<span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">value</span>=<span class="val">"Nem szerkeszthető"</span> <span class="attr">disabled</span> <span class="tag-c">/&gt;</span></pre>
+      </div>
+
+      <div class="demo-area">
+        <div class="demo-label">// Attribútumok demo</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="field"><label>required + email validáció</label><input type="email" placeholder="valaki@pelda.hu" required></div>
+          <div class="field"><label>maxlength="10" (max 10 karakter)</label><input type="text" maxlength="10" placeholder="Max 10 kar..."></div>
+          <div class="field"><label>disabled</label><input type="text" value="Nem szerkeszthető" disabled></div>
+          <div class="field"><label>readonly</label><input type="text" value="Csak olvasható" readonly></div>
+          <div class="field"><label>number min=0 max=10 step=0.5</label><input type="number" min="0" max="10" step="0.5" value="5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 JS + INPUT -->
+    <div class="page" id="page-js">
+      <h2>04 — JavaScript <span class="accent">+ Input</span></h2>
+      <p class="subtitle">JavaScript segítségével valós időben olvashatjuk és módosíthatjuk az input értékeket.</p>
+
+      <h3><span class="icon">📖</span> Érték olvasása</h3>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>js_olvas.html</span></div>
+        <pre><span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">id</span>=<span class="val">"nev"</span> <span class="tag-c">/&gt;</span>
+<span class="tag-c">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"kiolvas()"</span><span class="tag-c">&gt;</span>Megmutat<span class="tag-c">&lt;/button&gt;</span>
+<span class="tag-c">&lt;p</span> <span class="attr">id</span>=<span class="val">"kimenet"</span><span class="tag-c">&gt;&lt;/p&gt;</span>
+
+<span class="tag-c">&lt;script&gt;</span>
+  <span class="kw">function</span> kiolvas() {
+    <span class="kw">const</span> ertek = document.getElementById(<span class="str">"nev"</span>).value;
+    document.getElementById(<span class="str">"kimenet"</span>).textContent = <span class="str">"Szia, "</span> + ertek + <span class="str">"!"</span>;
+  }
+<span class="tag-c">&lt;/script&gt;</span></pre>
+      </div>
+
+      <h3><span class="icon">⚡</span> Events — Mikor fut a kód?</h3>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>Esemény</th><th>Mikor fut le</th><th>Tipikus használat</th></tr>
+          <tr><td><code>oninput</code></td><td>Minden gépeléskor azonnal</td><td>Live preview, karakterszámláló</td></tr>
+          <tr><td><code>onchange</code></td><td>Ha megváltozik és fókuszt veszít</td><td>Dropdown változás, checkbox</td></tr>
+          <tr><td><code>onfocus</code></td><td>Kattintáskor / tabbal belépéskor</td><td>Tooltip megjelenítés</td></tr>
+          <tr><td><code>onblur</code></td><td>Fókusz elvesztésekor</td><td>Validáció ellenőrzés</td></tr>
+          <tr><td><code>onkeydown</code></td><td>Billentyű lenyomásakor</td><td>Enter gomb kezelése</td></tr>
+        </table>
+      </div>
+
+      <h3><span class="icon">🎮</span> Interaktív példa</h3>
+
+      <div class="demo-area">
+        <div class="demo-label">// oninput — valós idejű visszajelzés</div>
+        <div class="field">
+          <label for="live-input">Írj valamit:</label>
+          <input type="text" id="live-input" placeholder="Gépelj..." oninput="updateLive(this.value)">
+        </div>
+        <div id="live-output" style="color:var(--accent);font-family:var(--font-mono);font-size:14px;min-height:24px">
+          — még semmi —
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>checkbox_radio.js</span></div>
+        <pre><span class="cm">// Checkbox érték olvasása</span>
+<span class="kw">const</span> cb = document.getElementById(<span class="str">"checkbox"</span>);
+console.log(cb.checked); <span class="cm">// true vagy false</span>
+
+<span class="cm">// Radio group érték olvasása</span>
+<span class="kw">const</span> kivalasztott = document.querySelector(
+  <span class="str">'input[name="szin"]:checked'</span>
+);
+<span class="kw">if</span> (kivalasztott) {
+  console.log(kivalasztott.value);
+}</pre>
+      </div>
+
+      <h3><span class="icon">🔽</span> Select érték JavaScriptből</h3>
+      <p>A <code>select</code> elem szintén rendelkezik <code>.value</code> tulajdonsággal. Több kiválasztásnál (<code>multiple</code>) a <code>.selectedOptions</code> segítségével kérjük le az összes kijelöltet.</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>select_js.js</span></div>
+        <pre><span class="cm">// Egyszerű select — .value olvasása</span>
+<span class="kw">const</span> sel = document.getElementById(<span class="str">"varos"</span>);
+console.log(sel.value); <span class="cm">// pl. "bp"</span>
+
+<span class="cm">// onchange eseménnyel</span>
+sel.onchange = <span class="kw">function</span>() {
+  console.log(<span class="str">"Új érték: "</span> + <span class="kw">this</span>.value);
+};
+
+<span class="cm">// Multiple select — összes kiválasztott</span>
+<span class="kw">const</span> multi = document.getElementById(<span class="str">"hobbik"</span>);
+<span class="kw">const</span> kivalasztottak = [...multi.selectedOptions]
+  .map(opt => opt.value);
+console.log(kivalasztottak); <span class="cm">// ["sport", "zene"]</span>
+
+<span class="cm">// Opció programból kiválasztása</span>
+sel.value = <span class="str">"de"</span>; <span class="cm">// Debrecen lesz kijelölve</span></pre>
+      </div>
+
+      <div class="demo-area">
+        <div class="demo-label">// Select JS demo — onchange esemény élőben</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div>
+            <div class="field">
+              <label>Kedvenc programozási nyelv:</label>
+              <select id="lang-sel" onchange="langChange(this)" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px">
+                <option value="">-- Válassz --</option>
+                <optgroup label="Web">
+                  <option value="html">HTML</option>
+                  <option value="css">CSS</option>
+                  <option value="js">JavaScript</option>
+                </optgroup>
+                <optgroup label="Backend">
+                  <option value="py">Python</option>
+                  <option value="java">Java</option>
+                  <option value="php">PHP</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tapasztalat (multiple, Ctrl+klik):</label>
+              <select id="exp-sel" multiple size="4" onchange="expChange()" style="background:var(--code-bg);border:1px solid var(--border);color:var(--text);padding:8px;border-radius:6px;width:100%;font-family:var(--font-body);font-size:14px">
+                <option value="html">HTML / CSS</option>
+                <option value="js">JavaScript</option>
+                <option value="git">Git</option>
+                <option value="react">React</option>
+              </select>
+            </div>
+          </div>
+          <div style="background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--font-mono);font-size:13px">
+            <div style="color:var(--muted);margin-bottom:10px;font-size:11px;letter-spacing:0.08em">// console kimenet</div>
+            <div id="lang-out" style="color:var(--accent);margin-bottom:8px">nyelv: —</div>
+            <div id="exp-out" style="color:var(--accent3)">tapasztalat: []</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 VALIDÁCIÓ -->
+    <div class="page" id="page-validacio">
+      <h2>05 — <span class="accent">Validáció</span></h2>
+      <p class="subtitle">Az adatok ellenőrzése kritikus — nem bízhatunk a felhasználóban, hogy helyesen tölt ki mindent.</p>
+
+      <h3><span class="icon">🏛</span> Natív HTML validáció</h3>
+      <p>A böngésző automatikusan validálja ezeket <code>form</code> küldésekor:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>html_validacio.html</span></div>
+        <pre><span class="tag-c">&lt;form&gt;</span>
+  <span class="cm">&lt;!-- Kötelező, email formátum --&gt;</span>
+  <span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">required</span> <span class="tag-c">/&gt;</span>
+
+  <span class="cm">&lt;!-- Min 8, max 20 karakter --&gt;</span>
+  <span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">minlength</span>=<span class="val">"8"</span> <span class="attr">maxlength</span>=<span class="val">"20"</span> <span class="tag-c">/&gt;</span>
+
+  <span class="cm">&lt;!-- Csak szám: 000-9999 formátum --&gt;</span>
+  <span class="tag-c">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">pattern</span>=<span class="val">"[0-9]{3,4}"</span> <span class="tag-c">/&gt;</span>
+
+  <span class="tag-c">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="tag-c">&gt;</span>Küld<span class="tag-c">&lt;/button&gt;</span>
+<span class="tag-c">&lt;/form&gt;</span></pre>
+      </div>
+
+      <h3><span class="icon">🔍</span> JavaScript validáció</h3>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><span>js_validacio.js</span></div>
+        <pre><span class="kw">function</span> ellenorizJelszo(jelszo) {
+  <span class="kw">if</span> (jelszo.length < 8) {
+    <span class="kw">return</span> <span class="str">"❌ Túl rövid! Min. 8 karakter kell."</span>;
+  }
+  <span class="kw">if</span> (!/[A-Z]/.test(jelszo)) {
+    <span class="kw">return</span> <span class="str">"❌ Kell benne nagybetű!"</span>;
+  }
+  <span class="kw">if</span> (!/[0-9]/.test(jelszo)) {
+    <span class="kw">return</span> <span class="str">"❌ Kell benne szám!"</span>;
+  }
+  <span class="kw">return</span> <span class="str">"✅ Erős jelszó!"</span>;
+}</pre>
+      </div>
+
+      <div class="demo-area">
+        <div class="demo-label">// Jelszóerősség élőben</div>
+        <div class="field">
+          <label>Jelszó:</label>
+          <input type="password" id="pw-test" placeholder="Próbálj erős jelszót!" oninput="checkPw(this.value)">
+        </div>
+        <div id="pw-result" style="font-family:var(--font-mono);font-size:14px;color:var(--muted)">← kezdj el gépelni</div>
+        <div id="pw-bar" style="height:6px;background:var(--border);border-radius:3px;margin-top:10px;overflow:hidden">
+          <div id="pw-fill" style="height:100%;width:0%;background:var(--accent2);transition:all 0.3s;border-radius:3px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GYAKORLAT -->
+    <div class="page" id="page-gyakorlat">
+      <h2>🛠 Közös <span class="accent">projekt</span></h2>
+      <p class="subtitle">Lépésről lépésre építünk egy regisztrációs ûrlapot jelszóerősség-jelzővel.</p>
+
+      <div class="practice-header">
+        <h3 style="margin:0 0 8px;font-size:20px">Regisztrációs ûrlap</h3>
+        <p style="color:var(--muted);font-size:14px;margin:0">Felhasználónév + e-mail + jelszó + megerősítés + feltételek elfogadása. Eredmény összefoglalóval.</p>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">HTML váz: mezők és labelek</div>
+            <div class="step-meta">Hozd létre a form elemeket, kösd össze a labelekkel</div>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>Kezdjük az alap HTML-lel. Minden inputnak legyen <code>id</code>, <code>name</code> és <code>label</code>.</p>
+          <div class="live-editor">
+            <div class="editor-pane">
+              <div class="pane-header"><span>code</span><button class="run-btn" onclick="runCode('ed1','pv1')">▶ Run</button></div>
+              <textarea class="code-editor" id="ed1"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; padding: 24px; }
+  label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+  input { width: 100%; padding: 8px 10px; margin-bottom: 16px;
+          border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  button { background: #4fffb0; color: #000; border: none;
+           padding: 10px 24px; border-radius: 6px;
+           font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h2>Regisztráció</h2>
+
+  <label for="felhnev">Felhasználónév</label>
+  <input type="text" id="felhnev" name="felhasznalonev"
+         placeholder="pl. kiss_peter" required />
+
+  <label for="email">E-mail cím</label>
+  <input type="email" id="email" name="email"
+         placeholder="pelda@email.hu" required />
+
+  <label for="jelszo">Jelszó</label>
+  <input type="password" id="jelszo" name="jelszo"
+         minlength="8" required />
+
+  <label for="jelszo2">Jelszó megerősítése</label>
+  <input type="password" id="jelszo2" name="jelszo2"
+         minlength="8" required />
+
+  <button type="button">Regisztrál</button>
+</body>
+</html></textarea>
+            </div>
+            <div class="editor-pane">
+              <div class="pane-header"><span>preview</span></div>
+              <iframe class="preview-frame" id="pv1"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Jelszóerősség-jelző</div>
+            <div class="step-meta">Valós idejű vizuális visszajelzés JavaScripttel</div>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>Add hozzá az <code>oninput</code> eseménykezelőt és a vizuális erősségjelzőt.</p>
+          <div class="live-editor">
+            <div class="editor-pane">
+              <div class="pane-header"><span>code</span><button class="run-btn" onclick="runCode('ed2','pv2')">▶ Run</button></div>
+              <textarea class="code-editor" id="ed2"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; padding: 24px; }
+  label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+  input { width: 100%; padding: 8px 10px; margin-bottom: 8px;
+          border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  .bar-bg { height: 8px; background: #eee; border-radius: 4px; margin-bottom: 6px; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 4px;
+              transition: all 0.3s; background: red; }
+  #eros-szoveg { font-size: 13px; margin-bottom: 16px; }
+  button { background: #4fffb0; color: #000; border: none;
+           padding: 10px 24px; border-radius: 6px;
+           font-size: 15px; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h2>Regisztráció</h2>
+
+  <label for="felhnev">Felhasználónév</label>
+  <input type="text" id="felhnev" placeholder="kiss_peter" />
+
+  <label for="email">E-mail</label>
+  <input type="email" id="email" placeholder="pelda@email.hu" />
+
+  <label for="jelszo">Jelszó</label>
+  <input type="password" id="jelszo" oninput="jelszotErt(this.value)" />
+  <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+  <div id="eros-szoveg">← Írj be egy jelszót</div>
+
+  <label for="jelszo2">Jelszó megerősítése</label>
+  <input type="password" id="jelszo2" />
+
+  <button>Regisztrál</button>
+
+  <script>
+    function jelszotErt(pw) {
+      let pont = 0;
+      if (pw.length >= 8) pont++;
+      if (/[A-Z]/.test(pw)) pont++;
+      if (/[0-9]/.test(pw)) pont++;
+      if (/[^A-Za-z0-9]/.test(pw)) pont++;
+
+      const szin = ["red","orange","#ffd700","#4fffb0"];
+      const szoveg = ["🔴 Gyenge","🟠 Közepes","🟡 Jó","🟢 Erős!"];
+      const pct = (pont / 4) * 100;
+
+      document.getElementById("bar").style.width = pct + "%";
+      document.getElementById("bar").style.background = szin[pont-1] || "red";
+      document.getElementById("eros-szoveg").textContent =
+        pw.length > 0 ? szoveg[pont-1] || "🔴 Gyenge" : "← Írj be egy jelszót";
+    }
+  </script>
+</body>
+</html></textarea>
+            </div>
+            <div class="editor-pane">
+              <div class="pane-header"><span>preview</span></div>
+              <iframe class="preview-frame" id="pv2"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step">
+        <div class="step-header" onclick="toggleStep(this)">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Összefoglaló megjelenítése + teljes validáció</div>
+            <div class="step-meta">Gombnyomásra ellenőriz és megjelenít mindent</div>
+          </div>
+        </div>
+        <div class="step-body">
+          <p>A Regisztrál gomb ellenőrzi az adatokat és megmutatja az összefoglalót.</p>
+          <div class="live-editor">
+            <div class="editor-pane">
+              <div class="pane-header"><span>code</span><button class="run-btn" onclick="runCode('ed3','pv3')">▶ Run</button></div>
+              <textarea class="code-editor" id="ed3"><!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { font-family: sans-serif; padding: 24px; max-width: 400px; }
+  label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 14px; }
+  input[type=text], input[type=email], input[type=password] {
+    width: 100%; padding: 8px 10px; margin-bottom: 8px;
+    border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  input:invalid { border-color: #ff6b6b; }
+  .bar-bg { height: 8px; background: #eee; border-radius: 4px; margin-bottom: 6px; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 4px; transition: all 0.3s; }
+  #eros-szoveg { font-size: 13px; margin-bottom: 12px; }
+  .checkbox-sor { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  button { background: #4fffb0; color: #000; border: none;
+           padding: 10px 24px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  #osszefoglalo { margin-top: 20px; padding: 16px;
+                  background: #f0fff8; border: 2px solid #4fffb0;
+                  border-radius: 8px; display: none; font-size: 14px; line-height: 1.8; }
+  .hiba { color: red; font-size: 13px; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <h2>Regisztráció</h2>
+
+  <label for="felhnev">Felhasználónév</label>
+  <input type="text" id="felhnev" placeholder="kiss_peter" required />
+
+  <label for="email">E-mail</label>
+  <input type="email" id="email" placeholder="pelda@email.hu" required />
+
+  <label for="jelszo">Jelszó</label>
+  <input type="password" id="jelszo" oninput="jelszotErt(this.value)" required />
+  <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+  <div id="eros-szoveg">← Írj be jelszót</div>
+
+  <label for="jelszo2">Jelszó megerősítése</label>
+  <input type="password" id="jelszo2" required />
+
+  <div class="checkbox-sor">
+    <input type="checkbox" id="feltetelek" style="width:auto" />
+    <label for="feltetelek" style="font-weight:normal;margin:0">
+      Elfogadom az <a href="#">adatvédelmi feltételeket</a>
+    </label>
+  </div>
+
+  <div class="hiba" id="hiba"></div>
+  <button onclick="regisztal()">Regisztrál</button>
+
+  <div id="osszefoglalo"></div>
+
+  <script>
+    function jelszotErt(pw) {
+      let pont = 0;
+      if (pw.length >= 8) pont++;
+      if (/[A-Z]/.test(pw)) pont++;
+      if (/[0-9]/.test(pw)) pont++;
+      if (/[^A-Za-z0-9]/.test(pw)) pont++;
+      const szin = ["#ff6b6b","#ffa94d","#ffd700","#4fffb0"];
+      const szoveg = ["🔴 Gyenge","🟠 Közepes","🟡 Jó","🟢 Erős!"];
+      document.getElementById("bar").style.width = (pont/4*100) + "%";
+      document.getElementById("bar").style.background = szin[pont-1]||"#ff6b6b";
+      document.getElementById("eros-szoveg").textContent =
+        pw.length > 0 ? szoveg[pont-1]||"🔴 Gyenge" : "← Írj be jelszót";
+    }
+
+    function regisztal() {
+      const nev = document.getElementById("felhnev").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pw = document.getElementById("jelszo").value;
+      const pw2 = document.getElementById("jelszo2").value;
+      const felt = document.getElementById("feltetelek").checked;
+      const hibaDiv = document.getElementById("hiba");
+
+      if (!nev || !email || !pw || !pw2) {
+        hibaDiv.textContent = "❌ Minden mező kötelező!"; return;
+      }
+      if (pw !== pw2) {
+        hibaDiv.textContent = "❌ A két jelszó nem egyezik!"; return;
+      }
+      if (!felt) {
+        hibaDiv.textContent = "❌ Fogadd el a feltételeket!"; return;
+      }
+
+      hibaDiv.textContent = "";
+      const osszefoglalo = document.getElementById("osszefoglalo");
+      osszefoglalo.style.display = "block";
+      osszefoglalo.innerHTML = `
+        <strong>✅ Sikeres regisztráció!</strong><br><br>
+        👤 <strong>Felhasználónév:</strong> ${nev}<br>
+        📧 <strong>E-mail:</strong> ${email}<br>
+        🔒 <strong>Jelszó hossza:</strong> ${pw.length} karakter<br>
+        📋 <strong>Feltételek:</strong> elfogadva
+      `;
+    }
+  </script>
+</body>
+</html></textarea>
+            </div>
+            <div class="editor-pane">
+              <div class="pane-header"><span>preview</span></div>
+              <iframe class="preview-frame" id="pv3"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box tip" style="margin-top:32px">
+        <div class="icon">🚀</div>
+        <p><strong>Extra feladatok gyorsabbaknak:</strong> Adj hozzá "felhasználónév ellenőrzőt" (legalább 4 karakter, csak betű/szám/aláhúzás), egy erőssége alapján változó hátterű jelszómezőt CSS-sel, vagy mentsd el az adatokat <code>localStorage</code>-ba!</p>
+      </div>
+    </div>
+
+  </div><!-- .main -->
+</div><!-- .shell -->
+
+<script>
+  window.showPage = function(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+  };
+
+  window.toggleStep = function(header) {
+    const body = header.nextElementSibling;
+    body.style.display = body.style.display === 'none' ? 'block' : 'block';
+  };
+
+  window.runCode = function(editorId, previewId) {
+    const code = document.getElementById(editorId).value;
+    const frame = document.getElementById(previewId);
+    const doc = frame.contentDocument || frame.contentWindow.document;
+    doc.open();
+    doc.write(code);
+    doc.close();
+  };
+
+  // Auto-run all editors on load
+  window.addEventListener('load', function() {
+    [['ed1','pv1'],['ed2','pv2'],['ed3','pv3']].forEach(function(pair) {
+      var ed = document.getElementById(pair[0]);
+      if (ed) window.runCode(pair[0], pair[1]);
+    });
+  });
+
+  // Select demos (page 02)
+  window.selectDemo = function(outId, sel) {
+    var out = document.getElementById(outId);
+    if (out) out.textContent = sel.value ? 'Kiválasztott: ' + sel.value : '— még nem választottál —';
+  };
+  window.multiDemo = function() {
+    var sel = document.getElementById('multi-sel');
+    var out = document.getElementById('multi-out');
+    if (!sel || !out) return;
+    var vals = Array.from(sel.selectedOptions).map(function(o) { return o.text; });
+    out.textContent = vals.length > 0 ? 'Kijelölve: ' + vals.join(', ') : '— jelölj ki egyet vagy többet —';
+  };
+  window.textareaDemo = function(v) {
+    var out = document.getElementById('textarea-out');
+    if (out) out.textContent = v.length + ' karakter';
+  };
+
+  // Select JS demos (page 04)
+  window.langChange = function(sel) {
+    var out = document.getElementById('lang-out');
+    if (out) out.textContent = 'nyelv: ' + (sel.value || '—');
+  };
+  window.expChange = function() {
+    var sel = document.getElementById('exp-sel');
+    var out = document.getElementById('exp-out');
+    if (!sel || !out) return;
+    var vals = Array.from(sel.selectedOptions).map(function(o) { return o.value; });
+    out.textContent = 'tapasztalat: [' + vals.map(function(v) { return '"'+v+'"'; }).join(', ') + ']';
+  };
+
+  // Live input demo (page 04)
+  window.updateLive = function(v) {
+    var out = document.getElementById('live-output');
+    if (out) {
+      out.textContent = v.length > 0
+        ? 'Érték: "' + v + '" | Hossz: ' + v.length + ' karakter'
+        : '— még semmi —';
+    }
+  };
+
+  // Password strength demo (page 05)
+  window.checkPw = function(pw) {
+    var pont = 0;
+    if (pw.length >= 8) pont++;
+    if (/[A-Z]/.test(pw)) pont++;
+    if (/[0-9]/.test(pw)) pont++;
+    if (/[^A-Za-z0-9]/.test(pw)) pont++;
+    var szin = ['#ff6b6b','#ffa94d','#ffd700','#4fffb0'];
+    var szoveg = ['🔴 Gyenge','🟠 Közepes','🟡 Jó','🟢 Erős!'];
+    var res = document.getElementById('pw-result');
+    var fill = document.getElementById('pw-fill');
+    if (fill) {
+      fill.style.width = pw.length > 0 ? (pont/4*100)+'%' : '0%';
+      fill.style.background = szin[pont-1] || '#ff6b6b';
+      if (res) res.textContent = pw.length > 0 ? szoveg[pont-1] || '🔴 Gyenge' : '← kezdj el gépelni';
+    }
+  };
+</script>
+</body>
+</html>
